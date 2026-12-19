@@ -1,0 +1,37 @@
+[package]
+name = "agy-gateway"
+version = "0.1.0"
+edition = "2021"
+description = "Local API gateway exposing Antigravity (agy) models over Anthropic / OpenAI wire APIs"
+license = "MIT"
+
+[[bin]]
+name = "agy-gateway"
+path = "src/main.rs"
+
+[lib]
+name = "agy_gateway"
+path = "src/lib.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "macros", "time", "sync", "signal"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+base64 = "0.22"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4", "v5"] }
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

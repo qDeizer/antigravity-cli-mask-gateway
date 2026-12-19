@@ -1,0 +1,9 @@
+# Cross-compilation to Linux aarch64 (static musl) from macOS without a GNU
+# toolchain: rust-lld links, clang (Xcode CLT) compiles ring's C/asm.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+CC_aarch64_unknown_linux_musl = "clang"
+CFLAGS_aarch64_unknown_linux_musl = "--target=aarch64-unknown-linux-musl -ffreestanding -U__musl__"

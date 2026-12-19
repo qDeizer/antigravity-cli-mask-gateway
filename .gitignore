@@ -1,0 +1,5 @@
+/target
+*.log
+/logs
+# Private captures of real account traffic (see tests/parity.rs)
+/tests/fixtures/
